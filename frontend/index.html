@@ -9,12 +9,16 @@
 
     <title>Movie Discovery</title>
 
+    <meta property="og:title" content="Movie Discovery">
+    <meta property="og:description" content="Discover movies, search by title or genre, and manage your personal movie library.">
+    <meta property="og:type" content="website">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
     <!-- Navigation -->
+    <a class="skip-link" href="#mainContent">Skip to content</a>
     <header class="header">
         <nav class="navbar">
 
@@ -34,7 +38,7 @@
 
 
     <!-- Hero section -->
-    <main>
+    <main id="mainContent">
 
         <section class="hero">
 
@@ -53,19 +57,17 @@
                     of everything you have watched.
                 </p>
 
-                <div class="search-box">
-
+                <form class="search-box" id="homeSearchForm">
+                    <label class="visually-hidden" for="movie-search">Search movies</label>
                     <input
                         type="search"
                         id="movie-search"
+                        maxlength="100"
                         placeholder="Search for a movie..."
+                        required
                     >
-
-                    <button type="button">
-                        Search
-                    </button>
-
-                </div>
+                    <button type="submit">Search</button>
+                </form>
 
             </div>
 
@@ -87,56 +89,8 @@
             </div>
 
 
-            <div class="movie-grid">
-
-                <article class="movie-card">
-                    <div class="movie-poster">
-                        <span>Movie</span>
-                    </div>
-
-                    <div class="movie-info">
-                        <h3>Movie Title</h3>
-                        <p>2026 · ★ 8.5</p>
-                    </div>
-                </article>
-
-
-                <article class="movie-card">
-                    <div class="movie-poster">
-                        <span>Movie</span>
-                    </div>
-
-                    <div class="movie-info">
-                        <h3>Movie Title</h3>
-                        <p>2026 · ★ 8.2</p>
-                    </div>
-                </article>
-
-
-                <article class="movie-card">
-                    <div class="movie-poster">
-                        <span>Movie</span>
-                    </div>
-
-                    <div class="movie-info">
-                        <h3>Movie Title</h3>
-                        <p>2025 · ★ 8.0</p>
-                    </div>
-                </article>
-
-
-                <article class="movie-card">
-                    <div class="movie-poster">
-                        <span>Movie</span>
-                    </div>
-
-                    <div class="movie-info">
-                        <h3>Movie Title</h3>
-                        <p>2025 · ★ 7.8</p>
-                    </div>
-                </article>
-
-            </div>
+            <p class="results-message" id="popularMessage" role="status">Loading popular movies…</p>
+            <div class="movie-grid" id="popularMovies"></div>
 
         </section>
 
@@ -168,10 +122,10 @@
 
     <!-- Footer -->
     <footer class="footer">
-
         <p>© 2026 Movie Discovery</p>
-
+        <p>Film images and trailers are provided by YouTube.</p>
     </footer>
 
+    <script src="js/movies.js"></script>
 </body>
 </html>

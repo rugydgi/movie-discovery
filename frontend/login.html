@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Movie Discovery</title>
+    <meta name="description" content="Log in to your Movie Discovery account.">
+
+    <meta name="robots" content="noindex, nofollow">
+    <meta property="og:title" content="Login | Movie Discovery">
+    <meta property="og:description" content="Log in to your Movie Discovery account and personal movie library.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+    <header class="header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="logo">Movie Discovery</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="movies.html">Movies</a>
+                <a href="login.html" aria-current="page">Login</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="mainContent">
+        <section class="auth-section">
+            <div class="auth-card">
+
+                <h1>Welcome back</h1>
+
+                <p class="auth-subtitle">
+                    Log in to access your personal movie library.
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            required
+                            autocomplete="email"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            autocomplete="current-password"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        Login
+                    </button>
+
+                    <p id="loginMessage" class="form-message" role="status" aria-live="polite"></p>
+
+                </form>
+
+                <p class="auth-footer">
+                    Don't have an account?
+                    <a href="register.html">Create an account</a>
+                </p>
+
+            </div>
+        </section>
+    </main>
+<script src="js/login.js"></script>
+
+</body>
+</html>

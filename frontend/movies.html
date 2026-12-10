@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search and discover movies by title and genre.">
+    <title>Movies | Movie Discovery</title>
+    <meta property="og:title" content="Movies | Movie Discovery">
+    <meta property="og:description" content="Search popular movies and discover films by genre.">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+    <header class="header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">Movie Discovery</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="movies.html">Movies</a>
+                <a href="profile.html">My Profile</a>
+                <a href="login.html" class="login-button">Login</a>
+            </div>
+        </nav>
+    </header>
+    <main class="section movies-page">
+        <div class="section-header movies-page-header">
+            <div>
+                <p class="section-label">MOVIE LIBRARY</p>
+                <h1 id="movieResultsTitle">Popular Movies</h1>
+            </div>
+            <form class="search-box movies-search" id="moviesSearchForm">
+                <label class="visually-hidden" for="moviesSearchInput">Search movies</label>
+                <input id="moviesSearchInput" type="search" maxlength="100" placeholder="Search for a movie..." required>
+                <button type="submit">Search</button>
+            </form>
+        </div>
+        <p class="results-message" id="movieResultsMessage" role="status">Loading movies…</p>
+        <div class="movie-grid" id="movieResults"></div>
+        <nav class="pagination" aria-label="Movie pages">
+            <button class="btn-secondary" id="previousPage" type="button">Previous</button>
+            <span id="pageNumber"></span>
+            <button class="btn-secondary" id="nextPage" type="button">Next</button>
+        </nav>
+    </main>
+    <footer class="footer">
+        <p>© 2026 Movie Discovery</p>
+        <p>Film images and trailers are provided by YouTube.</p>
+    </footer>
+    <script src="js/movies.js"></script>
+</body>
+</html>

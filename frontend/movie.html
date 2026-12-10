@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Movie details, images and trailers on Movie Discovery.">
+    <title>Movie | Movie Discovery</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+    <header class="header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="logo">Movie Discovery</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="movies.html">Movies</a>
+                <a href="profile.html">My Profile</a>
+                <a href="login.html" class="login-button">Login</a>
+            </div>
+        </nav>
+    </header>
+    <main id="mainContent" class="section movie-detail-page">
+        <a class="movie-back-link" href="movies.html">← Back to movies</a>
+        <p id="movieDetailMessage" class="results-message" role="status" aria-live="polite">Loading movie…</p>
+        <article id="movieDetail" class="movie-detail" hidden>
+            <div class="movie-detail-heading">
+                <div>
+                    <p class="section-label">MOVIE DETAILS</p>
+                    <h1 id="movieTitle"></h1>
+                    <p id="movieMetadata" class="movie-detail-metadata"></p>
+                </div>
+                <button id="addMovieButton" class="btn-primary" type="button">Add to My Library</button>
+            </div>
+            <div class="movie-detail-content">
+                <img id="movieImage" class="movie-detail-image" alt="">
+                <div class="movie-detail-copy">
+                    <h2>About the movie</h2>
+                    <p id="movieOverview"></p>
+                    <div id="movieGenres" class="movie-detail-genres" aria-label="Genres"></div>
+                    <p id="movieLibraryMessage" class="form-message" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+            <section class="movie-detail-trailer" aria-labelledby="trailerHeading">
+                <h2 id="trailerHeading">Trailer</h2>
+                <div id="movieTrailer" class="movie-trailer"></div>
+            </section>
+        </article>
+    </main>
+    <footer class="footer">
+        <p>© 2026 Movie Discovery</p>
+        <p>Film images and trailers are provided by YouTube.</p>
+    </footer>
+    <script src="js/movie.js"></script>
+</body>
+</html>

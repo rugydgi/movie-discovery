@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Manage your Movie Discovery account and personal movie library.">
+    <title>My Profile | Movie Discovery</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#mainContent">Skip to content</a>
+    <header class="header">
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="logo">Movie Discovery</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="movies.html">Movies</a>
+                <a href="profile.html" aria-current="page">My Profile</a>
+                <button id="logoutButton" class="nav-button" type="button">Logout</button>
+            </div>
+        </nav>
+    </header>
+    <main id="mainContent">
+        <section class="profile-section">
+            <div class="profile-header">
+                <div>
+                    <p class="profile-label">MY ACCOUNT</p>
+                    <h1 id="profileUsername">Loading profile…</h1>
+                    <p id="profileEmail" class="profile-email"></p>
+                </div>
+            </div>
+
+            <section class="library-section" aria-labelledby="libraryHeading">
+                <div class="section-header profile-library-heading">
+                    <div>
+                        <p class="section-label">YOUR COLLECTION</p>
+                        <h2 id="libraryHeading">My Library</h2>
+                    </div>
+                    <a class="view-all" href="movies.html">Discover movies →</a>
+                </div>
+                <div class="library-summary" aria-label="Library totals">
+                    <div><strong id="countWatching">0</strong><span>Watching</span></div>
+                    <div><strong id="countPlanned">0</strong><span>Plan to Watch</span></div>
+                    <div><strong id="countWatched">0</strong><span>Watched</span></div>
+                    <div><strong id="countDropped">0</strong><span>Dropped</span></div>
+                    <div><strong id="countFavorites">0</strong><span>Favorites</span></div>
+                    <div><strong id="countRated">0</strong><span>Rated</span></div>
+                </div>
+                <div class="library-toolbar">
+                    <label for="libraryFilter">Filter by status</label>
+                    <select id="libraryFilter">
+                        <option value="all">All movies</option>
+                        <option value="Watching">Watching</option>
+                        <option value="Plan to Watch">Plan to Watch</option>
+                        <option value="Watched">Watched</option>
+                        <option value="Dropped">Dropped</option>
+                    </select>
+                </div>
+                <p id="profileMessage" class="form-message" role="status" aria-live="polite"></p>
+                <div class="movie-grid" id="libraryMovies"></div>
+            </section>
+        </section>
+    </main>
+    <footer class="footer"><p>© 2026 Movie Discovery</p></footer>
+    <script src="js/profile.js"></script>
+</body>
+</html>

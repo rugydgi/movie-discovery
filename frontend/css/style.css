@@ -18,7 +18,7 @@ html {
 }
 
 body {
-    font-family: Papyrus;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     background: var(--bg-color);
     color: var(--text-color);
     line-height: 1.6 ;
@@ -243,8 +243,19 @@ a {
     border-color: #55555f;
 }
 
+.movie-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.movie-card-link:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: -3px;
+}
+
 .movie-poster {
-    aspect-ratio: 2 / 3;
+    aspect-ratio: 16 / 9;
 
     display: flex;
     align-items: center;
@@ -268,9 +279,126 @@ a {
     margin-bottom: 5px;
 }
 
+.movie-overview {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+}
+
+.movie-card-actions {
+    padding: 0 16px 16px;
+}
+
+.movie-detail-page {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.movie-back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: var(--muted-color);
+}
+
+.movie-detail-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.movie-detail-heading .btn-primary {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+}
+
+.movie-detail-heading h1 {
+    margin: 0 0 8px;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.movie-detail-metadata {
+    color: var(--muted-color);
+    text-transform: capitalize;
+}
+
+.movie-detail-content {
+    display: grid;
+    grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+.movie-detail-image {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+    background: var(--card-color);
+}
+
+.movie-detail-copy h2,
+.movie-detail-trailer h2 {
+    margin-top: 0;
+}
+
+.movie-detail-copy p {
+    color: var(--muted-color);
+    line-height: 1.7;
+}
+
+.movie-detail-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.movie-detail-genres span {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 999px;
+    color: var(--muted-color);
+    text-transform: capitalize;
+}
+
+.movie-detail-trailer {
+    margin-top: 40px;
+}
+
+.movie-detail-trailer iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 12px;
+    background: var(--card-color);
+}
+
+.movie-detail-trailer a {
+    display: inline-block;
+    margin-top: 12px;
+}
+
 .movie-info p {
     color: var(--muted-color);
     font-size: 14px;
+}
+
+.movie-trailer iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.movie-trailer-button {
+    margin: 0.25rem 0 0.5rem;
 }
 
 /* =========================
@@ -377,9 +505,7 @@ a {
     }
 
     .movie-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
-
+        grid-template-columns: minmax(0, 1fr);
         gap: 12px;
     }
 
@@ -389,4 +515,519 @@ a {
         gap: 10px;
     }
 
+}
+/* =========================
+   Authentication pages
+   ========================= */
+
+.auth-section {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    background: #141319;
+    border: 1px solid #292630;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.auth-card h1 {
+    margin: 0 0 10px;
+    text-align: center;
+    font-size: 32px;
+}
+
+.auth-subtitle {
+    margin: 0 0 30px;
+    text-align: center;
+    color: #aaa6b2;
+    line-height: 1.6;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    background: #1b1921;
+    color: #ffffff;
+    border: 1px solid #35313c;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: #ec008c;
+    box-shadow: 0 0 0 3px rgba(236, 0, 140, 0.12);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #ec008c;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+.form-message {
+    min-height: 22px;
+    margin: 16px 0 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-footer {
+    margin: 25px 0 0;
+    text-align: center;
+    color: #aaa6b2;
+}
+
+.auth-footer a {
+    color: #ec008c;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .auth-section {
+        padding: 30px 15px;
+    }
+
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 28px;
+    }
+}
+/* =========================
+   Profile page
+   ========================= */
+
+.profile-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 70px 20px;
+}
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 55px;
+    padding: 35px;
+    background: #141319;
+    border: 1px solid #292630;
+    border-radius: 18px;
+}
+
+.profile-label {
+    margin: 0 0 8px;
+    color: #ec008c;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.profile-header h1 {
+    margin: 0 0 8px;
+    font-size: 36px;
+}
+
+.profile-email {
+    margin: 0;
+    color: #aaa6b2;
+}
+
+.btn-secondary {
+    padding: 12px 22px;
+    border: 1px solid #403b48;
+    border-radius: 10px;
+    background: transparent;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    border-color: #ec008c;
+    color: #ec008c;
+}
+
+.library-section h2 {
+    margin-bottom: 25px;
+}
+
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.library-card {
+    padding: 25px;
+    background: #141319;
+    border: 1px solid #292630;
+    border-radius: 16px;
+}
+
+.library-card h3 {
+    margin: 0 0 12px;
+}
+
+.library-card p {
+    color: #aaa6b2;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.library-card span {
+    display: inline-block;
+    margin-top: 10px;
+    color: #ec008c;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.profile-extra {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+@media (max-width: 900px) {
+    .library-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .profile-section {
+        padding: 40px 15px;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-header h1 {
+        font-size: 30px;
+    }
+
+    .library-grid,
+    .profile-extra {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================
+   Movie discovery results
+   ========================= */
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.movie-poster {
+    overflow: hidden;
+}
+
+.movie-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 700px) {
+    .movie-detail-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .movie-detail-content {
+        grid-template-columns: 1fr;
+    }
+
+    .movie-detail-image {
+        max-width: 640px;
+    }
+}
+
+.results-message {
+    min-height: 1.6em;
+    margin: 0 0 18px;
+    color: var(--muted-color);
+}
+
+.movies-page {
+    min-height: calc(100vh - 160px);
+}
+
+.movies-page-header h1 {
+    font-size: clamp(30px, 5vw, 44px);
+}
+
+.movies-search {
+    max-width: 480px;
+}
+
+.movies-search input {
+    padding: 12px 16px;
+}
+
+.movies-search button {
+    padding: 0 20px;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 36px;
+    color: var(--muted-color);
+}
+
+.pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.tmdb-credit {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    .movies-page-header {
+        align-items: stretch;
+    }
+
+    .movies-search {
+        width: 100%;
+    }
+
+    .movies-search button {
+        min-height: 46px;
+        padding: 12px 20px;
+    }
+}
+
+
+.tmdb-credits {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 22px auto 0;
+    max-width: 560px;
+    font-size: 13px;
+}
+
+.tmdb-logo {
+    display: block;
+    width: 92px;
+    height: auto;
+}
+
+
+/* =========================
+   Account library and accessibility
+   ========================= */
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 20;
+    padding: 10px 14px;
+    color: #fff;
+    background: var(--accent-color);
+    border-radius: 8px;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+.nav-button {
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted-color);
+    font: inherit;
+    cursor: pointer;
+}
+
+.nav-button:hover,
+.nav-button:focus-visible {
+    color: #fff;
+    border-color: var(--accent-color);
+}
+
+.library-summary {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.library-summary > div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--card-color);
+}
+
+.library-summary strong {
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.library-summary span,
+.library-toolbar label {
+    color: var(--muted-color);
+    font-size: 14px;
+}
+
+.library-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.library-toolbar select,
+.library-movie-card select,
+.library-movie-card input[type="number"] {
+    padding: 9px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-color);
+    color: var(--text-color);
+    font: inherit;
+}
+
+.library-movie-card .movie-info label {
+    display: grid;
+    gap: 6px;
+    margin-top: 12px;
+    color: var(--muted-color);
+    font-size: 13px;
+}
+
+.library-movie-card .favorite-toggle {
+    display: flex !important;
+    align-items: center;
+}
+
+.library-movie-card .favorite-toggle input {
+    accent-color: var(--accent-color);
+}
+
+.remove-movie-button,
+.movie-save-button {
+    width: 100%;
+    margin-top: 14px;
+}
+
+.movie-save-button {
+    color: var(--text-color);
+    background: transparent;
+}
+
+.save-message {
+    min-height: 1.4em;
+    margin-top: 8px;
+    color: var(--muted-color);
+    font-size: 13px;
+}
+
+.save-message a {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+.library-empty {
+    grid-column: 1 / -1;
+    padding: 24px;
+    border: 1px dashed var(--border-color);
+    border-radius: 12px;
+    color: var(--muted-color);
+    text-align: center;
+}
+
+.profile-library-heading {
+    margin-bottom: 12px;
+}
+
+#profileMessage:empty {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .library-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .library-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .library-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
 }
