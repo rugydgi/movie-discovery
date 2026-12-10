@@ -1,3 +1,4 @@
+const fs = require('fs');
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
@@ -60,6 +61,23 @@ app.use((error, req, res, next) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
-});
+async function startServer() {
+    if (process.env.DATABASE_URL) {
+        try {
+            const schemaPath = path.join(__dirname, '../database/schema.sql');
+            const schema = fs.readFileSync(schemaPath, 'utf8');
+            await pool.query(schema);
+            console.log('Database schema is ready');
+        } catch (error) {
+            console.error('Database initialization failed. Check DATABASE_URL and schema.');
+            process.exitCode = 1;
+            return;
+        }
+    }
+
+    app.listen(PORT, () => {
+        console.log(`Server is running on http://localhost:${PORT}`);
+    });
+}
+
+startServer();
